@@ -5,6 +5,13 @@ use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+#[path = "anti_cheat.rs"]
+pub mod anti_cheat;
+#[path = "drift.rs"]
+pub mod drift;
+#[path = "verify.rs"]
+pub mod verify;
+
 pub const GENESIS_HASH: &str = "GENESIS";
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]

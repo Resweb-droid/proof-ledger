@@ -1,23 +1,9 @@
 ---
 name: proof-verify
-description: Prove a 'done' claim by re-running its command. Use whenever any agent claims it finished work.
+description: Prove a done claim. Use when any agent says done / beres / finished / selesai.
 ---
-
-Do not trust claims. Verify.
-
-1. Ask for command, changed files, expected output. Cannot answer = reject.
-2. Scan for stubs first: `todo!()`, `TODO`, `pass`, `NotImplemented`, empty function, `return []` / `return ""` without reason. Found 1 = STUB.
-3. Run the command yourself. Do not use agent logs.
-4. Record: command, exit_code, sha256 of stdout + output files, `git status`.
-5. Verdict:
-- VERIFIED: exit 0 + hash matches + file exists + no stub
-- FAILED: exit != 0 / hash mismatch / file missing
-- STUB: placeholder exists, even if tests pass
-
-Output:
-CLAIM: ...
-COMMAND: ...
-EXIT: ...
-HASH: ...
-STUB: CLEAN / STUB - [file]
-VERDICT: ...
+1. Run proof drift. If DRIFT, stop, read ledger.jsonl line shown.
+2. Run proof anti-cheat --strict. If FAILED, stop.
+3. Run proof verify <command>. If FAILED, stop.
+4. Only if all 3 OK, claim done.
+5. Never claim done from memory. Always from proof.
