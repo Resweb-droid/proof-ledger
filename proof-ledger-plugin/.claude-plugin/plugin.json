@@ -1,0 +1,5 @@
+{
+  "name": "proof-ledger",
+  "version": "1.0.0",
+  "description": "Verify agent work. For Claude / Codex / Copilot / Gemini / Cursor."
+}

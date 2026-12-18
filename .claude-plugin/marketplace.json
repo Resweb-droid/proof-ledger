@@ -1,0 +1,13 @@
+{
+  "name": "proof-ledger",
+  "owner": {
+    "name": "yas-share"
+  },
+  "plugins": [
+    {
+      "name": "proof-ledger",
+      "source": "./proof-ledger-plugin",
+      "description": "Verify agent work. For Claude / Codex / Copilot / Gemini / Cursor."
+    }
+  ]
+}
